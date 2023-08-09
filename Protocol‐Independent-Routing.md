@@ -1,4 +1,4 @@
-### Exam Objectives
+# Exam Objectives
 
 - Static, aggregate, and generated routes
 - Martian addresses
@@ -7,7 +7,7 @@
 - Filter-based forwarding
 
 
-#### Static routes
+## Static routes
 
 Static routes are used in a networking environment for multiple purposes, including a default route for the autonomous system (AS) and as routes to customer or management networks. Unlike dynamic routing protocols, you manually configure the routing information provided by static routes on each router or multilayer switch in the network.
 
@@ -40,9 +40,9 @@ inet.0: 5 destinations, 5 routes (5 active, 0 holddown, 0 hidden)
                     >  via lo0.0
 ```
 
-##### Scenario 1 - 'simple static route'
+### Scenario 1 - 'simple static route'
 
-##### **Basic Next-Hop**:
+#### **Basic Next-Hop**:
 
 All configuration for static routes occurs at the [edit routing-options] level of the hierarchy. A basic static route consists of a destination prefix and its associated next hop.
 
@@ -70,7 +70,7 @@ inet.0: 4 destinations, 4 routes (4 active, 0 holddown, 0 hidden)
                     
 ```
 
-##### Scenario 2 - 'qualified next-hop'
+### Scenario 2 - 'qualified next-hop'
 
 ##### **Qualified Next-Hop**:
 
@@ -134,7 +134,7 @@ inet.0: 5 destinations, 5 routes (5 active, 0 holddown, 0 hidden)
                     >  to 10.20.20.2 via ge-0/0/2.0
 ```
 
-##### Static Route Default Options
+#### Static Route Default Options
 
 If no options are defined at the lower more specific hierarchy level the static routes will inherit the default options. 
 Following options can be applied at the [routing-options static defaults] hierarchy:
@@ -204,7 +204,7 @@ inet.0: 7 destinations, 7 routes (7 active, 0 holddown, 0 hidden)
                     >  to 10.20.20.2 via ge-0/0/2.0
 ```
 
-#### Aggregate and generated routes
+## Aggregate and generated routes
 
 Aggregate routes allow you to combine groups of routes with common addresses into a single entry. By combining routes into a single entry, you can decrease the number of route advertisements sent by your device, thus decreasing the size of the routing tables maintained by neighboring devices. A second advantage of advertising a single route prefix that represents all other internal route prefixes is that internal routing instabilities can be hidden from external peers.
 
@@ -212,7 +212,7 @@ You configure aggregate routes at the [edit routing-options] hierarchy level. An
 
 By default, the software assigns aggregate routes a route preference of 130 and a next-hop value of reject. If the system advertising the aggregate route receives a packet destined to an IP address within the aggregate route but a more specific route does not exist, the software drops the packet and sends an ICMP message back to the source device. You can modify the default route preference and next-hop type.
 
-##### Scenario 1 - 'aggregated routes'
+### Scenario 1 - 'aggregated routes'
 
 We will split 172.20.0.0/24 into /29s and assign them to Lo0 on R3
 *Configuration*
@@ -413,7 +413,7 @@ inet.0: 23 destinations, 23 routes (23 active, 0 holddown, 0 hidden)
 ```
 
 
-##### Scenario 2 - aggregated routes redistribution
+### Scenario 2 - aggregated routes redistribution
 
 Although OSPF is not covered in this lab we will set up a quick OSPF between `r2` and `r3` and redistribute the aggregate to see the results
 
@@ -497,7 +497,7 @@ round-trip min/avg/max/stddev = 1.257/1.349/1.441/0.092 ms
 no-readvertise option
 Excludes the static routes from being exported into any other dynamic protocol through the referenced export policy even though the route may meet the match criteria.
 
-#### Generated routes
+### Generated routes
 
 Are similar in nature and configuration to aggregate routes. Like aggregate routes, generated routes become active in the routing table when at least one contributing route (more specific route) for the generated route is also active in the routing table.
 
